@@ -1,4 +1,4 @@
-my.cnf опции
+## my.cnf опции
 Выставить кодировку по умолчанию можно так:
     character-set-server    = utf8
     collation-server        = utf8_unicode_ci
