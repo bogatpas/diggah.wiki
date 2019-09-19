@@ -27,18 +27,18 @@ tee xxx.log < /dev/null или даже так
 ## Очистить логи входа apache
 > /var/www/httpd-logs/norm-load.ru.access.log
 
-### Просмотр процессов на сервере с ISPmanager
-tail -f /usr/local/mgr5/var/usermove.log
-
 ## Запуск процессов в "окне", чтобы можно было его сворачивать
-- screen, screen -r,  -ls, Ctrl+a - команды (d свернуть screen, k  kill)
+- screen, screen -r,  -ls;
+ 
+Ctrl+a - команды (d свернуть screen, k  kill)
+
 _screen -XS [session # you want to quit] quit_     - убить screen
 
 ## Проверить количество подключений к серверу
-netstat -anp |grep 'tcp\|udp' | awk '{print $5}' | cut -d: -f1 | sort | uniq -c | sort -n
+_netstat -anp |grep 'tcp\|udp' | awk '{print $5}' | cut -d: -f1 | sort | uniq -c | sort -n_
 
 ## Упаковка папки (делать внутри самой папки)
-tar -pczf имяархива.tar.gz *
+_tar -pczf имяархива.tar.gz *_
 
 ## Разархивировать часть бекапа
 Для этого необходимо выполнить следующую команду:
@@ -68,7 +68,7 @@ nproc или grep -c '^processor' /proc/cpuinfo
 /etc/yum.repos.d/
 
 ## чтобы активировать epel
-vim /etc/yum.repos.d/epel.repo и там ставим 1 напротив enable
+_vim /etc/yum.repos.d/epel.repo_ и там ставим 1 напротив enable
 
 ## Установка mod_rpaf для CentOS 32bit
 rpm -ivh http://www6.atomicorp.com/channels/atomic/centos/6/i386/RPMS/mod_rpaf-0.8-3.el6.art.i686.rpm
@@ -113,10 +113,10 @@ listen 8081;
 listen 185.43.221.231:8081 185.43.221.231:8082 185.43.221.231:8083 185.43.221.231:8084 185.43.221.231:8085 185.43.221.231:8086 185.43.221.231:8087 185.43.221.231:8088 185.43.221.231:8089 185.43.221.231:8090 185.43.221.231:8091 185.43.221.231:8092 185.43.221.231:8093 185.43.221.231:8094 185.43.221.231:8095 185.43.221.231:8096 185.43.221.231:8097 185.43.221.231:8098 185.43.221.231:8099 185.43.221.231:8100 185.43.221.231:8101 185.43.221.231:8102 185.43.221.231:8103 185.43.221.231:8104 .....
 
 ## Найти файлы измененные в последние 2 дня
-find /home/yourdirectory/yoursite/ -mtime -2 -ls
+_find /home/yourdirectory/yoursite/ -mtime -2 -ls_
 
 ## получить корневые папки всех доменов
-/usr/local/ispmgr/sbin/mgrctl -m ispmgr wwwdomain | awk '{print $4}' | sed 's/docroot=//g'
+_/usr/local/ispmgr/sbin/mgrctl -m ispmgr wwwdomain | awk '{print $4}' | sed 's/docroot=//g'_
 
 ## отправка результатов вывода top на email в Debian
 Чтобы отправить результат команды top в файл в Debian недостаточно просто написат
@@ -182,7 +182,8 @@ ip route del blackhole 193.19.153.3
 ## Вы ничего не меняли. Вот выборка файлов в которых указано старое имя сайта :
 
 
-d3232207@sr43 [~]# find molotpro.ru/ -type f 2>/dev/null | xargs grep -rl restoran-shop.ru 2>/dev/null
+d3232207@sr43 [~]# _find molotpro.ru/ -type f 2>/dev/null | xargs grep -rl restoran-shop.ru 2>/dev/null_
+
 molotpro.ru/phpinc/modal.php
 molotpro.ru/korzina.php
 molotpro.ru/admin/func/city.php
