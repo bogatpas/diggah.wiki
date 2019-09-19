@@ -1,17 +1,23 @@
 ## Проверить вес папки:
-du -sh /var/log/httpd/ - апач логи
-du -sh /var/www/janko164/ - папка пользователя
-du -sh ./*
-du -s --inodes folder - количество инодов в папке folder
+_du -sh /var/log/httpd/_ - апач логи;
+
+_du -sh /var/www/janko164/_ - папка пользователя;
+
+_du -sh ./*_
+
+_du -s --inodes folder_ - количество инодов в папке folder
 
 ## Общее занятое пространство:
-df -h
-df -h | awk '{c=substr($0, 1, 2); if (p != c && NR != 1){print ""; p = c}; print $0}'
-df -i    -  количество инодов
+_df -h_
+
+_df -h | awk '{c=substr($0, 1, 2); if (p != c && NR != 1){print ""; p = c}; print $0}'_
+
+_df -i_    -  количество инодов
 
 ## Изменить место на VPS до максимально доступного
-resize2fs /dev/vda1
-chattr -i /usr/lib/udev/rules.d/60-net.rules && resize2fs /dev/vda1
+_resize2fs /dev/vda1_
+
+_chattr -i /usr/lib/udev/rules.d/60-net.rules && resize2fs /dev/vda1_
 
 ## Очистка лога (обнуление)
 > error_log (из папки с файлом, например /var/log/httpd/)
@@ -26,7 +32,7 @@ tail -f /usr/local/mgr5/var/usermove.log
 
 ## Запуск процессов в "окне", чтобы можно было его сворачивать
 - screen, screen -r,  -ls, Ctrl+a - команды (d свернуть screen, k  kill)
-screen -XS [session # you want to quit] quit     - убить screen
+_screen -XS [session # you want to quit] quit_     - убить screen
 
 ## Проверить количество подключений к серверу
 netstat -anp |grep 'tcp\|udp' | awk '{print $5}' | cut -d: -f1 | sort | uniq -c | sort -n
